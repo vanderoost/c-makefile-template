@@ -1,11 +1,11 @@
-CFLAGS = -Wall -Wextra
-LDFLAGS =
-LDLIBS =
-
 NAME = main
 SRC = src
 OBJ = obj
 BIN = bin
+
+CFLAGS = -Wall -Wextra -I$(SRC)
+LDFLAGS =
+LDLIBS =
 
 EXE = $(BIN)/$(NAME)
 
@@ -14,6 +14,7 @@ LIB_SRCS = $(wildcard $(SRC)/*/*.c)
 ALL_SRCS = $(BIN_SRCS) $(LIB_SRCS)
 
 LIB_OBJS = $(patsubst $(SRC)/%.c,$(OBJ)/%.o,$(LIB_SRCS))
+BIN_OBJS = $(patsubst $(SRC)/%.c,$(OBJ)/%.o,$(BIN_SRCS))
 BINS = $(patsubst $(SRC)/%.c,$(BIN)/%,$(BIN_SRCS))
 DEPS = $(patsubst $(SRC)/%.c,$(OBJ)/%.d,$(ALL_SRCS))
 
@@ -39,3 +40,4 @@ clean:
 -include $(DEPS)
 
 .PHONY: all run hot clean
+.SECONDARY: $(LIB_OBJS) $(BIN_OBJS)

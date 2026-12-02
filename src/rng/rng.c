@@ -19,4 +19,4 @@ uint64_t rng_u(void) {
   return z ^ (z >> 31);
 }
 
-float rng_f(void) { return (float)rng_u() / UINT64_MAX; }
+float rng_f(void) { return (float)rng_u() / (float)UINT64_MAX; }

@@ -9,7 +9,7 @@
 void random_int_test(void) {
   for (size_t i = 0; i < 8; ++i) {
     uint64_t roll = rng_u();
-    printf(" %20llu => %.3f\n", roll, (float)roll / UINT64_MAX);
+    printf(" %20llu => %.3f\n", roll, (float)roll / (float)UINT64_MAX);
   }
 }
 

@@ -1,12 +1,14 @@
+CFLAGS = -Wall -Wextra
+LDFLAGS =
+LDLIBS =
+
 RUN = main
 SRC = src
 OBJ = obj
 BIN = bin
 TEST = test
 
-CFLAGS = -Wall -Wextra -I$(SRC)
-LDFLAGS =
-LDLIBS =
+CFLAGS += -I$(SRC)
 
 BIN_SRCS = $(wildcard $(SRC)/*.c)
 LIB_SRCS = $(wildcard $(SRC)/*/*.c)
@@ -42,7 +44,7 @@ test: $(TEST_BINS)
 
 $(BIN)/$(TEST)/%: $(TEST)/%.c $(LIB_OBJS) Makefile
 	@mkdir -p $(@D)
-	$(CC) $(CFLAGS) $(LDFLAGS) $< $(LIB_OBJS) -MMD -MP -o $@
+	$(CC) $(CFLAGS) $(LDFLAGS) $< $(LIB_OBJS) $(LDLIBS) -MMD -MP -o $@
 
 hot:
 	@while :; do \

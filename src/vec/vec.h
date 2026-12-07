@@ -6,5 +6,6 @@ typedef struct {
 } Vec;
 
 float vec_dot(Vec a, Vec b);
+Vec vec_rng(void);
 
 #endif // VEC_H

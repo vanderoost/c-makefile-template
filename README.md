@@ -1,6 +1,6 @@
 # C Makefile template
 
-A Makefile template for C projects that follow a specific convention.
+A Makefile template for C projects that follow a specific [convention](#convention).
 
 ## Features
 
@@ -39,7 +39,7 @@ make hot
 
 ### Hot compile & test loop
 
-Compile and run all the unit tests on file changes. Hit <kbd>Q</kbd> to exit.
+Compile and run all the unit tests on file changes. Hit <kbd>q</kbd> to exit.
 
 ```console
 make tdd
@@ -78,8 +78,10 @@ TEST = test
 ```
 
 `CFLAGS`: Compiler flags
+
 `LDFLAGS`: Linker flags, such as extra directories to search for libraries
 (`-L/opt/homebrew/lib`).
+
 `LDLIBS`: Libraries to link against, such as `-lm` for the math library (needed for
 `math.h` functions on Linux) or `-lpthread` for threads.
 
@@ -87,8 +89,11 @@ TEST = test
 code in `src/main.c` this should be `main` (the filename without extension).
 
 `SRC`: The root directory of all source files.
+
 `OBJ`: The directory where the intermediate `.o` and `.d` files will go.
+
 `BIN`: The directory where the binaries / executables go.
+
 `TEST`: The directory where the test code and the test_runner.sh script goes. The test
 binaries will live in a directory `$(BIN)/$(TEST)`.
 

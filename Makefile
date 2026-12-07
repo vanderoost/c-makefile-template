@@ -3,7 +3,7 @@ SRC = src
 OBJ = obj
 BIN = bin
 
-CFLAGS = -Wall -Wextra -I$(SRC)
+CFLAGS = -Wall -Wextra -I$(SRC) -O2
 LDFLAGS =
 LDLIBS =
 
@@ -24,7 +24,7 @@ $(BIN)/%: $(OBJ)/%.o $(LIB_OBJS)
 	@mkdir -p $(@D)
 	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
-$(OBJ)/%.o: $(SRC)/%.c
+$(OBJ)/%.o: $(SRC)/%.c Makefile
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $< -c -MMD -o $@
 
@@ -35,7 +35,7 @@ run: $(EXE)
 	@$(EXE)
 
 hot:
-	@find $(SRC) -type f | entr -c make run
+	@find $(SRC) Makefile -type f | entr -c make run
 
 clean:
 	@rm -rf $(BIN) $(OBJ)
